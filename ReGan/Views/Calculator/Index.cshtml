@@ -1,0 +1,36 @@
+@model ReGan.Models.CalculatorViewModel
+@{
+    ViewData["Title"] = "Calculator App";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Калькулятор</h1>
+    <form asp-controller="Calculator" asp-action="Index" method="post">
+        <div class="calculator-body">
+            <input asp-for="Expression" class="calculator-input" id="calculator-input" type="text" />
+            <dev style="color: white; font: large; margin: auto; text-shadow: 1px 1px 3px black">Ответ:</dev>
+            <input asp-for="Answer" class="calculator-output" id="calculator-output" type="text" readonly value="@Model?.Answer" />
+            <button type="button" onclick="clickCalcClear()" style="grid-column: span 2;">C</button>
+            <button type="button" onclick="clickCalcBackspace()" style="grid-column: span 2;">⌫</button>
+            <button type="button" onclick="clickCalcButton(this)">^</button>
+            <button type="button" onclick="clickCalcButton(this)">(</button>
+            <button type="button" onclick="clickCalcButton(this)">)</button>
+            <button type="button" onclick="clickCalcButton(this)">*</button>
+            <button type="button" onclick="clickCalcButton(this)">7</button>
+            <button type="button" onclick="clickCalcButton(this)">8</button>
+            <button type="button" onclick="clickCalcButton(this)">9</button>
+            <button type="button" onclick="clickCalcButton(this)">/</button>
+            <button type="button" onclick="clickCalcButton(this)">4</button>
+            <button type="button" onclick="clickCalcButton(this)">5</button>
+            <button type="button" onclick="clickCalcButton(this)">6</button>
+            <button type="button" onclick="clickCalcButton(this)">+</button>
+            <button type="button" onclick="clickCalcButton(this)">1</button>
+            <button type="button" onclick="clickCalcButton(this)">2</button>
+            <button type="button" onclick="clickCalcButton(this)">3</button>
+            <button type="button" onclick="clickCalcButton(this)">-</button>
+            <button type="button" onclick="clickCalcButton(this)" style="grid-column: span 2;">0</button>
+            <button type="button" onclick="clickCalcButton(this)">.</button>
+            <button type="submit">=</button>
+        </div>
+    </form>
+</div>
